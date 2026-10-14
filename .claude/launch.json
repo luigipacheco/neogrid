@@ -6,6 +6,13 @@
       "runtimeExecutable": "bundle",
       "runtimeArgs": ["exec", "jekyll", "serve", "--port", "4000"],
       "port": 4000
+    },
+    {
+      "name": "jekyll-global",
+      "runtimeExecutable": "jekyll",
+      "runtimeArgs": ["_4.4.1_", "serve", "--port", "4010", "--livereload", "--livereload-port", "35740"],
+      "env": { "JEKYLL_NO_BUNDLER_REQUIRE": "true" },
+      "port": 4010
     }
   ]
 }

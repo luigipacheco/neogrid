@@ -1,12 +1,16 @@
 /* ==========================================================================
-   Design tokens — the whole neobrutalist system lives here
+   Design tokens — the whole neobrutalist system lives here.
+   Colour and type follow the Interactive Machines Lab system
+   (animaquina.com): ink on paper, square corners, Archivo Black +
+   Space Mono, lime as the single accent.
    ========================================================================== */
 :root {
   --ink: #000000;
   --bg: #ffffff;
   --surface: #ffffff;
-  --accent: #e95420;
-  --muted: #777777;
+  --accent: #d9ff00;
+  --on-accent: #000000;
+  --muted: #5f5f66;
   --dot: rgba(0, 0, 0, 0.16);
   --shadow-color: #000000;
 
@@ -14,11 +18,12 @@
   --border-thick: 5px;
   --shadow: 8px 8px 0 var(--shadow-color);
   --shadow-sm: 4px 4px 0 var(--shadow-color);
-  --radius: 12px;
-  --radius-sm: 6px;
+  --radius: 0;
+  --radius-sm: 0;
 
-  --font: Ubuntu, "Fira Sans", Helvetica, Arial, sans-serif;
-  --font-mono: "Ubuntu Mono", ui-monospace, Consolas, monospace;
+  --font: "Space Mono", "JetBrains Mono", "Courier New", monospace;
+  --font-display: "Archivo Black", "Arial Black", sans-serif;
+  --font-mono: "Space Mono", ui-monospace, Consolas, monospace;
 
   --gap: 24px;
 }
@@ -35,8 +40,8 @@ body {
   padding: 24px clamp(16px, 5vw, 64px);
   max-width: 1200px;
   font-family: var(--font);
-  font-size: 17px;
-  line-height: 1.6;
+  font-size: 15px;
+  line-height: 1.65;
   background: var(--bg);
   background-image: radial-gradient(circle, var(--dot) 1px, transparent 1px);
   background-size: 24px 24px;
@@ -49,17 +54,35 @@ a {
 
 a:hover,
 a:active {
-  color: var(--accent);
+  background: var(--ink);
+  color: var(--bg);
+  text-decoration: none;
 }
 
 :focus-visible {
-  outline: var(--border) solid var(--accent);
+  outline: var(--border) solid var(--ink);
   outline-offset: 2px;
 }
 
 img {
   max-width: 100%;
   height: auto;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  line-height: 1.05;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 /* ==========================================================================
@@ -81,8 +104,10 @@ img {
   border-radius: var(--radius-sm);
   box-shadow: var(--shadow-sm);
   background: var(--surface);
+  font-family: var(--font-display);
   font-size: 20px;
-  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
   text-decoration: none;
 }
 
@@ -98,7 +123,7 @@ img {
   justify-content: center;
   min-width: 48px;
   padding: 8px 10px;
-  border: var(--border) dashed var(--ink);
+  border: var(--border) solid var(--ink);
   border-radius: var(--radius-sm);
   box-shadow: var(--shadow-sm);
   background: var(--surface);
@@ -111,6 +136,12 @@ img {
 .chip:hover {
   transform: translate(2px, 2px);
   box-shadow: 2px 2px 0 var(--shadow-color);
+}
+
+.brand:hover,
+.chip:hover {
+  background: var(--ink);
+  color: var(--bg);
 }
 
 .chip svg {
@@ -155,8 +186,10 @@ img {
   background: var(--surface);
   color: var(--ink);
   font-family: var(--font);
-  font-size: 14px;
-  font-weight: 500;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   cursor: pointer;
   transition: transform 0.1s ease, box-shadow 0.1s ease;
 }
@@ -213,8 +246,10 @@ img {
   padding: 8px 12px;
   border-top: var(--border) solid var(--ink);
   background: var(--surface);
-  font-size: 14px;
-  font-weight: 500;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -222,7 +257,7 @@ img {
 
 .project-card:hover .project-caption {
   background: var(--accent);
-  color: var(--bg);
+  color: var(--on-accent);
 }
 
 /* ==========================================================================
@@ -236,14 +271,18 @@ img {
   border-radius: var(--radius);
   box-shadow: var(--shadow);
   background: var(--surface);
-  font-size: clamp(24px, 4vw, 36px);
+  font-size: clamp(28px, 5vw, 48px);
+  line-height: 1;
 }
 
 .post-meta {
   display: block;
   margin: 12px 0 24px;
   color: var(--muted);
-  font-size: 14px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 .post {
@@ -310,7 +349,10 @@ img {
   border-radius: var(--radius-sm);
   box-shadow: var(--shadow-sm);
   background: var(--surface);
-  font-weight: 500;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   text-decoration: none;
   transition: transform 0.1s ease, box-shadow 0.1s ease;
 }
@@ -449,8 +491,8 @@ model-viewer.sketch-frame {
   font-family: var(--font-mono);
   font-size: 15px;
   line-height: 1.8;
-  background-color: #1e1c1c;
-  color: #dddddd;
+  background-color: #000000;
+  color: #ffffff;
   margin: 0;
   padding: 12px;
   border-radius: var(--radius-sm);
@@ -471,14 +513,17 @@ model-viewer.sketch-frame {
   background: var(--surface);
   color: var(--ink);
   font-family: var(--font);
-  font-size: 12px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   cursor: pointer;
   margin: 4px 0 8px 8px;
 }
 
 .copy-code-button.copied {
   background: var(--accent);
-  color: var(--bg);
+  color: var(--on-accent);
 }
 
 /* ==========================================================================
@@ -495,16 +540,17 @@ model-viewer.sketch-frame {
 }
 
 /* ==========================================================================
-   Dark mode — same system, inverted paper
+   Dark mode — the IML Night theme (animaquina.com): black ground,
+   white ink, #141417 cards. Shadows turn white so they stay visible.
    ========================================================================== */
 @media (prefers-color-scheme: dark) {
   :root {
-    --ink: #f2f2f2;
-    --bg: #161616;
-    --surface: #262626;
-    --muted: #9a9a9a;
-    --dot: rgba(255, 255, 255, 0.12);
-    /* shadows stay black — a white "shadow" reads as glow, not depth */
+    --ink: #ffffff;
+    --bg: #000000;
+    --surface: #141417;
+    --muted: #9a9aa1;
+    --dot: rgba(255, 255, 255, 0.14);
+    --shadow-color: #ffffff;
   }
 
   .highlight {
