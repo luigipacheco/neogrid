@@ -5,27 +5,40 @@ date: 2025-03-01 18:54:32 -0500
 thumbnail: assets/images/thumbnails/fabnodes.png
 permalink: /fabnodes/
 caption: Fabnodes
-categories: digifab
+categories: [robotics, digifab]
 ---
 
-## Fabnodes: Digital Fabrication in Blender
+## FabNodes: networked hardware for fabrication and robotics
 
-**Fabnodes** is a Blender add-on that exports **G-code** directly from **Geometry Nodes**. It lets you create parametric toolpaths for **CNC machining, 3D printing, laser cutting, and pen plotting** inside Blender — no separate CAM software needed. Because the toolpaths are procedural, you can adjust the design and the fabrication strategy together, in the same node tree.
+**FabNodes** is an open ecosystem of small hardware nodes (sensors, actuators, extruders, steppers, LEDs, end-effectors) built around one idea: every device on the bench should be easy to reach over the network. Each node is an ESP32 that joins ordinary Wi-Fi and exposes its functions as plain, human-readable **MQTT** topics. You can read and drive it by hand from a terminal, or from a dashboard, Blender or your own script.
 
-### Key Features
+[**FABNODES ON GITHUB**](https://github.com/luigipacheco/Fab-Nodes)
 
-- **G-code export** for CNC machines, 3D printers, laser cutters, and plotters.
-- **Geometry Nodes integration** — toolpaths are just geometry, built procedurally.
-- **Flexible workflows** — adjust toolpaths to the machine and material at hand.
-- **Customizable** — modify and optimize everything without leaving Blender.
+### How it works
 
-[**DOWNLOAD FABNODES**](https://extensions.blender.org/add-ons/fabnodes/)
+- **One topic, one signal.** `fab-led1/color` takes `[255,0,0]`; `fab-hello1/button` publishes `1` when pressed. No JSON wrappers for control.
+- **Nodes describe themselves.** Every node publishes a manifest (`$info`) listing its signals, so any interface can build controls for it without being told anything.
+- **Minimal firmware, logic outside.** Nodes expose hardware capabilities and stay simple. Orchestration lives in higher layers: [Animaquina](/animaquina/) and Blender, MQTTouch, or any MQTT client.
+- **Built-in setup and safety.** Nodes start in setup mode with a captive portal for Wi-Fi and broker settings, report availability, and support a latched software stop.
+- **FabNodesCore library.** A shared runtime handles setup, connections, discovery and diagnostics, so a new node is just pins, a list of signals and a few callbacks. Start from the `fab-hello` example.
 
-### Video Tutorials
+### Why
 
-#### ▶️ Install & Basic Usage
-[![Fabnodes Video](https://img.youtube.com/vi/3E6BMshv2ac/maxresdefault.jpg)](https://youtu.be/3E6BMshv2ac)
+Robot integration usually means wiring every tool into the robot controller. FabNodes treats each end-effector as an autonomous, network-addressable device instead, so the robot does one job (motion) and tools can be designed, swapped and tested independently. This builds on the modular wireless hardware framework described in my [ACADIA 2024 paper](/research/).
 
-🔗 **Watch now:** [https://youtu.be/3E6BMshv2ac](https://youtu.be/3E6BMshv2ac)
+### ROB|ARCH 2026: Best Workshop
 
-More videos will be added here as they are released.
+*FabNodes: Detangling Dependencies*, a three-day workshop I taught with Karl Singline at ROB\|ARCH 2026 (Aarhus School of Architecture, Denmark), received the **Best Workshop** award. Teams designed and built their own end-effectors as FabNodes and drove two KUKA arms from Blender with Animaquina. [Read more on the lab site](https://interactive-machines-lab.github.io/website-iml/workshops/fabnodes-robarch-2026).
+
+{% include video.html youtube="KnU7uFcsNHg" title="FabNodes workshop at ROB|ARCH 2026" %}
+
+### Part of a family
+
+FabNodes works alongside the other tools I develop for Blender:
+
+- **[Animaquina](https://github.com/luigipacheco/animaquina)**: robot control and simulation in Blender.
+- **[PhyNodes](https://github.com/luigipacheco/phynodes)**: a node editor that wires sensors and actuators into Blender over MQTT or OSC.
+- **[GeoSlicer](https://github.com/luigipacheco/GeoSlicer)**: slicing and G-code export from Geometry Nodes for CNC machines, 3D printers, laser cutters and plotters. It began as the original Fabnodes G-code exporter, which is still on [Blender Extensions](https://extensions.blender.org/add-ons/fabnodes/).
+
+#### ▶️ G-code exporter: install & basic usage
+{% include video.html youtube="3E6BMshv2ac" title="Fabnodes G-code exporter tutorial" %}

@@ -11,34 +11,46 @@ categories: robotics
 
 **Animaquina** is a robot IDE that controls and simulates robotic arms directly inside **Blender**. Instead of learning a vendor's proprietary software, you program, visualize, and move real robots from Blender's 3D viewport — the same environment designers already model in. I built it to close the gap between digital simulation and physical execution, for designers, engineers, and students working with robots.
 
+Animaquina is open source (GPL-3.0) and currently in beta for Blender 5.2 LTS.
+
+[**ANIMAQUINA ON GITHUB**](https://github.com/luigipacheco/animaquina) · [animaquina.com](https://www.animaquina.com)
+
 ![Animaquina Interface](/assets/images/animaquina/animaquina-interface.png)
 
 ## Features
 
-What it can do today:
-
-- **IP-based Robot Connection**: Connect and control robots over an IP network.
-- **Real-time Manipulation**: Move and adjust robots directly within Blender’s 3D viewport.
-- **Digital Twin Synchronization**: Keep the digital model synchronized with the physical robot.
-- **Real-time Movement Visualization**: Visualize robot movements in real time for immediate feedback.
-- **Manual Mode**: Manipulate the physical robot manually, with real-time updates in the digital twin.
-- **Marker Placement**: Digitize features of the working environment by placing markers in the digital model.
-- **Toolpath Execution**: Create and run toolpaths based on mesh object vertices, useful for complex manufacturing tasks.
-- **Info Panel**: Display the current joint rotation and TCP (Tool Center Point) position.
-- **VR and XR Integration**: Integrates with Freebird XR, allowing for immersive interaction in virtual or extended reality environments.
+- **Multi-robot control**: Add, configure and connect several robots in one Blender scene.
+- **Digital twin**: The 3D model stays synchronized with the physical robot in real time, without freezing Blender's UI.
+- **Interactive toolpathing**: Run toolpaths from any mesh or curve, including ones generated with **Geometry Nodes**.
+- **Puppet mode**: The robot follows a target object continuously, in real time, with configurable rate and safety limits.
+- **Teach mode**: Guide UR and xArm robots by hand while the digital twin follows.
+- **Offline program export**: Generate **KRL** (KUKA) and **URScript** (UR) programs from mesh waypoints, then upload and run them.
+- **End-effector streaming**: Per-waypoint attributes such as extrusion speed, flow and temperature are streamed to the tool as the robot moves.
+- **Path validation (experimental)**: Collision and reachability checks before running a path.
 
 {% include video.html youtube="S1i2mHIK08o" title="Animaquina demo" %}
 
 ![Animaquina Interface](/assets/images/animaquina/animaquina-real-time-robotics.gif)
-## Supported Robot Versions
 
-Animaquina supports different robot models, each optimized for specific platforms:
+## Supported Robots
 
-- **Animaquina-UR**: Compatible with **Universal Robots**, tested with models UR5e, UR10e, and UR20.
-- **Animaquina-Xarm**: Compatible with **UFactory Xarm** robots, tested with the Xarm-6.
-- **Animaquina-KUKA**: Compatible with **KUKA** robots (limited functionality), tested with KUKA Agilus KR10-1100.
+| Brand | Models |
+|-------|--------|
+| **Universal Robots** | UR3, UR5, UR10, UR16, UR20, UR30 |
+| **KUKA** | KR10, KR30, KR120 |
+| **UFactory xArm** | xArm 6, UF850 |
+
+Animaquina drives real industrial machines. It has no safety function and does not replace your robot's safety systems. Read the [safety notes](https://github.com/luigipacheco/animaquina/blob/main/SAFETY.md) before connecting to a robot.
 
 For support or custom integrations, feel free to reach out at: `luigi(at)neobrutal(dot)com`.
+
+## Research
+
+Animaquina was presented at **ACADIA 2024** and its animation-based approach to robot programming at **SIGraDi 2025**. See my [research page](/research/) for the papers.
+
+## Ecosystem
+
+Animaquina works with [**FabNodes**](/fabnodes/) for networked end-effectors and sensors, [PhyNodes](https://github.com/luigipacheco/phynodes) for wiring physical signals into Blender, and [GeoSlicer](https://github.com/luigipacheco/GeoSlicer) for sliced, attributed toolpaths.
 
 ## Applications
 
