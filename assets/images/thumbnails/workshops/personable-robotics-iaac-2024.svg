@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <rect width="600" height="600" fill="#000"/>
+  <rect x="40" y="40" width="317" height="48" fill="#d9ff00"/>
+  <text x="54" y="73" font-family="'Space Mono','Courier New',monospace" font-weight="700" font-size="26" letter-spacing="2" fill="#000">ASSISTANT FACULTY</text>
+  <text x="36" y="230" font-family="'Archivo Black','Arial Black',Impact,sans-serif" font-size="118" fill="#fff">IAAC</text>
+  <text x="36" y="348" font-family="'Archivo Black','Arial Black',Impact,sans-serif" font-size="118" fill="#fff">2024</text>
+  <rect x="40" y="384" width="520" height="4" fill="#d9ff00"/>
+  <text x="40" y="432" font-family="'Space Mono','Courier New',monospace" font-weight="700" font-size="25" fill="#fff">PERSONABLE ROBOTICS</text>
+</svg>
