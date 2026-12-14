@@ -5,7 +5,7 @@ date: 2024-10-10 18:54:32 -0500
 thumbnail: assets/images/thumbnails/animaquina.png
 permalink: /animaquina/
 caption: Animaquina
-categories: robotics
+categories: [projects]
 ---
 {% include video.html youtube="fK9M8f3fa6o" title="Animaquina overview" %}
 

@@ -10,14 +10,14 @@
   --surface: #ffffff;
   --accent: #d9ff00;
   --on-accent: #000000;
-  --muted: #5f5f66;
-  --dot: rgba(0, 0, 0, 0.16);
+  --muted: #6e6e6e;
+  --paper: #f4f4f1;
   --shadow-color: #000000;
 
-  --border: 3px;
-  --border-thick: 5px;
-  --shadow: 8px 8px 0 var(--shadow-color);
-  --shadow-sm: 4px 4px 0 var(--shadow-color);
+  --border: 2px;
+  --border-thick: 2px;
+  --shadow: 6px 6px 0 var(--shadow-color);
+  --shadow-sm: 3px 3px 0 var(--shadow-color);
   --radius: 0;
   --radius-sm: 0;
 
@@ -43,13 +43,18 @@ body {
   font-size: 15px;
   line-height: 1.65;
   background: var(--bg);
-  background-image: radial-gradient(circle, var(--dot) 1px, transparent 1px);
-  background-size: 24px 24px;
   color: var(--ink);
+  -webkit-font-smoothing: antialiased;
 }
 
 a {
   color: var(--ink);
+  text-decoration: none;
+  background: linear-gradient(var(--accent), var(--accent)) 0 100% / 100% 0.4em no-repeat;
+}
+
+.brand, .chip, .project-card, .filter-button, .post-nav-link, .image-gallery a, .site-footer a {
+  background-image: none;
 }
 
 a:hover,
@@ -77,7 +82,7 @@ h4 {
   font-weight: 400;
   text-transform: uppercase;
   letter-spacing: -0.01em;
-  line-height: 1.05;
+  line-height: 1;
 }
 
 ::selection {
@@ -105,7 +110,7 @@ h4 {
   box-shadow: var(--shadow-sm);
   background: var(--surface);
   font-family: var(--font-display);
-  font-size: 20px;
+  font-size: 18px;
   text-transform: uppercase;
   letter-spacing: -0.01em;
   text-decoration: none;
@@ -157,7 +162,8 @@ h4 {
   display: inline-block;
   margin: 0 0 28px;
   padding: 12px 20px;
-  border: var(--border) dashed var(--ink);
+  border: 1px solid var(--ink);
+  border-left: 4px solid var(--accent);
   border-radius: var(--radius-sm);
   background: var(--surface);
   font-size: 15px;
@@ -200,6 +206,11 @@ h4 {
 }
 
 .filter-button.is-active {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.filter-button:hover:not(.is-active) {
   background: var(--ink);
   color: var(--bg);
 }
@@ -243,10 +254,10 @@ h4 {
 }
 
 .project-caption {
-  padding: 8px 12px;
+  padding: 10px 12px;
   border-top: var(--border) solid var(--ink);
   background: var(--surface);
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -271,7 +282,7 @@ h4 {
   border-radius: var(--radius);
   box-shadow: var(--shadow);
   background: var(--surface);
-  font-size: clamp(28px, 5vw, 48px);
+  font-size: clamp(26px, 4.4vw, 44px);
   line-height: 1;
 }
 
@@ -539,24 +550,6 @@ model-viewer.sketch-frame {
   color: var(--muted);
 }
 
-/* ==========================================================================
-   Dark mode — the IML Night theme (animaquina.com): black ground,
-   white ink, #141417 cards. Shadows turn white so they stay visible.
-   ========================================================================== */
-@media (prefers-color-scheme: dark) {
-  :root {
-    --ink: #ffffff;
-    --bg: #000000;
-    --surface: #141417;
-    --muted: #9a9aa1;
-    --dot: rgba(255, 255, 255, 0.14);
-    --shadow-color: #ffffff;
-  }
-
-  .highlight {
-    background-color: #000000;
-  }
-}
 
 /* ==========================================================================
    Motion preferences
@@ -565,4 +558,12 @@ model-viewer.sketch-frame {
   * {
     transition: none !important;
   }
+}
+
+/* ==========================================================================
+   Section titles on listing pages (e.g. Talks on /research/)
+   ========================================================================== */
+.section-title {
+  margin: 48px 0 20px;
+  font-size: 26px;
 }

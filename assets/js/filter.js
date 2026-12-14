@@ -19,7 +19,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
         cards.forEach((card) => {
           const categories = (card.dataset.category || '').split(' ');
-          const show = category === 'all' || categories.includes(category);
+          // Tiles marked data-hide-in-all (the papers) only appear under their own filter.
+          const show = category === 'all' ? !('hideInAll' in card.dataset) : categories.includes(category);
           card.classList.toggle('is-hidden', !show);
         });
       };

@@ -6,8 +6,8 @@ image: assets/images/fulls/1.jpg
 permalink: /nft/
 thumbnail: assets/images/thumbnails/w001thumb.png
 caption: Generative Mines
-categories: design
 archived: true
+categories: [projects]
 ---
 
 ## NFT Experiments: 8x8x8 Animated Worlds and Generative Art

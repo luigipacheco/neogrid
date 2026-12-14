@@ -6,7 +6,7 @@ image: assets/images/fulls/cd.jpg
 permalink: /3dprinted-columns/
 thumbnail: assets/images/thumbnails/dancing.png
 caption: Dancing Columns
-categories: digifab
+categories: [projects]
 ---
 ## Dancing Columns: Equation-based Robotic Fabrication
 

@@ -6,8 +6,8 @@ image: assets/images/fulls/cd.jpg
 permalink: /3dprinted-expresso-cups/
 thumbnail: assets/images/thumbnails/3dcup.png
 caption: "Espresso 3DP Clay"
-categories: digifab
 archived: true
+categories: [projects]
 ---
 
 > This project is now part of [Coded Clay](/coded-clay/).

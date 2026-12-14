@@ -7,8 +7,8 @@ project: true
 permalink: /laserprojector/
 tags: [IAAC , physical computing ]
 thumbnail: assets/images/thumbnails/laser.jpg
-categories: robotics
 archived: true
+categories: [projects]
 ---
 
 ## Augmented Reality Laser Projector

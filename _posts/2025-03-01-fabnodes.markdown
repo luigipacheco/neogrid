@@ -1,11 +1,11 @@
 ---
 layout: post
-title:  "Fabnodes"
+title:  "FabNodes"
 date: 2025-03-01 18:54:32 -0500
 thumbnail: assets/images/thumbnails/fabnodes.png
 permalink: /fabnodes/
-caption: Fabnodes
-categories: [robotics, digifab]
+caption: FabNodes
+categories: [projects]
 ---
 
 ## FabNodes: networked hardware for fabrication and robotics

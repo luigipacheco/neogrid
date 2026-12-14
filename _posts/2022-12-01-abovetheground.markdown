@@ -6,7 +6,7 @@ image: assets/images/fulls/cd.jpg
 permalink: /3dprinted-benches/
 thumbnail: assets/images/thumbnails/above.png
 caption: "Above the ground"
-categories: digifab
+categories: [projects]
 ---
 
 ## Above the Ground by Joyce Billet

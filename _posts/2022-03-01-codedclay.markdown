@@ -6,7 +6,7 @@ image: assets/images/fulls/cd.jpg
 permalink: /coded-clay/
 thumbnail: assets/images/thumbnails/cclay.png
 caption: "Mathematically Driven Clay Design"
-categories: digifab
+categories: [projects]
 ---
 
 ## Coded Clay

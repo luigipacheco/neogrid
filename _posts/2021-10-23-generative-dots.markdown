@@ -6,7 +6,7 @@ image: assets/images/fulls/cd.jpg
 thumbnail: assets/images/thumbnails/gendots.png
 permalink: /generative-drawing/
 caption: "Exploring Abstract Art with Computational Design"
-categories: design
+categories: [projects]
 ---
 
 ## Generative Dots

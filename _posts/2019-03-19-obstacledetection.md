@@ -7,7 +7,7 @@ project: true
 permalink: /collision-detection/
 tags: [IAAC , 3D printing ]
 thumbnail: assets/images/thumbnails/obstacle.png
-categories: robotics
+categories: [research]
 ---
 
 ## Obstacle Detection and Path Correction for KUKA Real-Time 3D Printing
